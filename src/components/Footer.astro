@@ -1,0 +1,62 @@
+---
+import { FOOTER_LINKS } from '@/config';
+
+// Data/hora no formato yyyy-mm-dd : hh:mm. O valor do build é só o fallback;
+// o script abaixo troca pela hora local de quem está vendo e atualiza a cada minuto.
+const pad = (n: number) => String(n).padStart(2, '0');
+const stamp = (d: Date) =>
+  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} : ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const now = new Date();
+---
+
+<!-- Fica sempre no fim da página: o <main> cresce (flex-1) e o footer usa mt-auto. -->
+<footer
+  class="mt-auto py-gutter-md border-t border-outline-variant/40 flex flex-wrap items-center justify-between gap-x-gutter-lg gap-y-gutter-xs font-label text-label-md text-on-surface-variant"
+>
+  <p class="flex flex-wrap items-center gap-x-gutter-sm">
+    <time data-clock datetime={now.toISOString()} class="tabular-nums">{stamp(now)}</time>
+    <span aria-hidden="true">·</span>
+    <span>
+      <a
+        href="https://github.com/rssviana"
+        rel="me noopener"
+        class="text-tertiary hover:text-primary focus-ring rounded-sm transition-colors duration-state-change">@rssviana</a
+      > - ByteCode
+    </span>
+  </p>
+  <nav aria-label="Links do rodapé">
+    <ul class="flex items-center gap-gutter-md">
+      {
+        FOOTER_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              rel={link.href.startsWith('http') ? 'me noopener' : undefined}
+              class="hover:text-primary focus-ring rounded-sm transition-colors duration-state-change"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</footer>
+
+<script>
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+  if (clock) {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const tick = () => {
+      const d = new Date();
+      clock.textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} : ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      clock.dateTime = d.toISOString();
+    };
+    tick();
+    // Alinha a próxima atualização com a virada do minuto.
+    setTimeout(() => {
+      tick();
+      setInterval(tick, 60_000);
+    }, 60_000 - (Date.now() % 60_000));
+  }
+</script>

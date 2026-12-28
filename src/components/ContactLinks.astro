@@ -1,0 +1,19 @@
+---
+import { SOCIAL } from '@/config';
+---
+
+<ul class="flex flex-col gap-gutter-xs">
+  {
+    SOCIAL.map((s) => (
+      <li>
+        <a
+          href={s.href}
+          rel={s.href.startsWith('http') ? 'me noopener' : undefined}
+          class="inline-flex items-center py-gutter-xs px-gutter-sm -mx-gutter-sm rounded-full font-body text-body-md text-tertiary hover:bg-surface-container focus-ring transition-colors duration-state-change"
+        >
+          {s.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>

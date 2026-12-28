@@ -1,0 +1,18 @@
+# build
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.*
+
+# os / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# export do Stitch (referência local)
+*.zip

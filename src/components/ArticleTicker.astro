@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TOPIC_LABEL } from '@/lib/content';
+import { formatDay } from '@/lib/format';
+
+/**
+ * Faixa que fica passando com os artigos (estilo letreiro de placar).
+ * A lista é repetida até encher a faixa e depois duplicada: a animação anda
+ * metade do trilho e recomeça, então o loop não tem emenda visível.
+ * Pausa com o mouse em cima ou com foco do teclado; com "reduzir movimento",
+ * vira uma faixa parada com rolagem horizontal.
+ */
+interface Props {
+  posts: CollectionEntry<'diario'>[];
+}
+const { posts } = Astro.props;
+
+const MIN_ITEMS = 6;
+const items: CollectionEntry<'diario'>[] = [];
+while (posts.length && items.length < MIN_ITEMS) items.push(...posts);
+// ~10s por item mantém a velocidade de leitura constante, com poucos ou muitos artigos.
+const duration = `${items.length * 10}s`;
+---
+
+{
+  items.length > 0 && (
+    <section
+      aria-label="Artigos do Diário"
+      class="ticker group relative overflow-hidden rounded-full border border-outline-variant/50 bg-surface-container-low/70"
+    >
+      <div class="ticker-track flex w-max" style={`--ticker-duration: ${duration}`}>
+        {[0, 1].map((copy) => (
+          <ul class="flex shrink-0 items-center" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {items.map((post) => (
+              <li class="flex items-center">
+                <a
+                  href={`/diario/${post.id}`}
+                  tabindex={copy === 1 ? -1 : undefined}
+                  class="flex items-center gap-gutter-sm h-10 px-gutter-md rounded-full whitespace-nowrap hover:bg-surface-container focus-ring transition-colors duration-state-change"
+                >
+                  <span class="inline-flex items-center h-5 px-gutter-xs rounded-sm border border-outline-variant font-label text-[10px] uppercase tracking-wider text-on-surface-variant">
+                    {TOPIC_LABEL[post.data.topic]}
+                  </span>
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">
+                    {formatDay(post.data.date)}
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface">{post.data.title}</span>
+                </a>
+                <span class="text-tertiary px-gutter-xs" aria-hidden="true">
+                  ✦
+                </span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .ticker {
+    /* Esmaece as pontas para os itens entrarem e saírem suavemente */
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+  .ticker-track {
+    animation: ticker var(--ticker-duration) linear infinite;
+  }
+  .ticker:hover .ticker-track,
+  .ticker:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker {
+      overflow-x: auto;
+    }
+    .ticker-track {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import { publicFileExists } from '@/lib/files';
+
+/**
+ * <img> para arquivos em public/. Se o arquivo ainda não existe, renderiza um
+ * placeholder tonal no lugar (evita imagem quebrada enquanto as fotos não chegam).
+ */
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+}
+const { src, alt, class: className, loading = 'lazy' } = Astro.props;
+const exists = publicFileExists(src);
+---
+
+{
+  exists ? (
+    <img src={src} alt={alt} loading={loading} decoding="async" class={className} />
+  ) : (
+    <div
+      role="img"
+      aria-label={alt}
+      class:list={[
+        className,
+        'bg-linear-to-br from-secondary-container via-surface-container-high to-tertiary-container/40',
+      ]}
+    />
+  )
+}

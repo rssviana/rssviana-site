@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+---
+
+<BaseLayout title="Página não encontrada">
+  <PageHeader title="Página não encontrada" />
+  <p class="font-body text-body-md text-on-surface max-w-prose">
+    O endereço que você abriu não existe (ou mudou de lugar). Que tal voltar para o
+    <a href="/diario" class="text-tertiary hover:underline">Diário</a>?
+  </p>
+</BaseLayout>

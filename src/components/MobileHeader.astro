@@ -1,0 +1,50 @@
+---
+import Brand from './Brand.astro';
+import NavList from './NavList.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const textButton =
+  'inline-flex items-center h-10 px-gutter-md rounded-full font-label text-label-md uppercase text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-ring transition-colors duration-state-change ease-state-change';
+---
+
+<header
+  class="md:hidden sticky top-0 z-30 flex items-center justify-between px-gutter-md py-gutter-sm bg-surface/95 border-b border-outline-variant/50"
+>
+  <Brand />
+  <div class="flex items-center gap-gutter-xs">
+    <button type="button" id="mobile-menu-open" aria-controls="mobile-drawer" aria-expanded="false" class={textButton}>
+      Menu
+    </button>
+    <ThemeToggle />
+  </div>
+</header>
+
+<dialog
+  id="mobile-drawer"
+  aria-label="Navegação"
+  class="md:hidden fixed inset-0 m-0 size-full max-h-none max-w-none border-0 bg-surface/95 text-on-surface p-gutter-lg backdrop:bg-transparent open:flex flex-col gap-gutter-xl"
+>
+  <div class="flex items-center justify-between">
+    <Brand />
+    <button type="button" id="mobile-menu-close" class={textButton}>Fechar</button>
+  </div>
+  <NavList label="Navegação móvel" />
+</dialog>
+
+<script>
+  const drawer = document.getElementById('mobile-drawer') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+
+  openBtn?.addEventListener('click', () => {
+    drawer?.showModal();
+    openBtn.setAttribute('aria-expanded', 'true');
+  });
+  closeBtn?.addEventListener('click', () => drawer?.close());
+  // Esc fecha o <dialog> nativamente; aqui só sincronizamos o aria-expanded.
+  drawer?.addEventListener('close', () => openBtn?.setAttribute('aria-expanded', 'false'));
+  // Fecha ao trocar para o layout desktop.
+  matchMedia('(min-width: 48rem)').addEventListener('change', (e) => {
+    if (e.matches) drawer?.close();
+  });
+</script>

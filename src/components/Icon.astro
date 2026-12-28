@@ -1,0 +1,10 @@
+---
+/** Ícone Material Symbols Outlined. A lista de ícones carregados fica em BaseLayout (ICONS). */
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+---
+
+<span class:list={['icon', className]} aria-hidden="true">{name}</span>

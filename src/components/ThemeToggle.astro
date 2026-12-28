@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+// O clique é tratado no script do BaseLayout (todos os [data-theme-toggle]).
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Alternar tema claro e escuro"
+  class="inline-flex items-center justify-center size-10 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-ring transition-colors duration-state-change ease-state-change"
+>
+  <!-- A visibilidade fica no wrapper: o CSS do Material Symbols fixa display no ícone -->
+  <span class="text-title-lg leading-none dark:hidden"><Icon name="dark_mode" /></span>
+  <span class="text-title-lg leading-none hidden dark:inline"><Icon name="light_mode" /></span>
+</button>

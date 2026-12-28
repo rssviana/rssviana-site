@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import FilterChips from '@/components/FilterChips.astro';
+import Photo from '@/components/Photo.astro';
+import { formatMonth } from '@/lib/format';
+import { publicFileExists } from '@/lib/files';
+
+const fotos = (await getCollection('fotos')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const series = [
+  { value: 'todas', label: 'Todas' },
+  { value: 'serra', label: 'Serra' },
+  { value: 'urbano', label: 'Urbano' },
+  { value: 'cotidiano', label: 'Cotidiano' },
+];
+---
+
+<BaseLayout title="Fotos" description="Fotos cruas, sem filtro, entre o Rio, a serra e a praia.">
+  <PageHeader title="Fotos">
+    <p class="-mt-gutter-sm font-body text-body-md text-on-surface max-w-prose text-pretty">
+      Fotos que eu fiz entre o Rio, a serra e a praia, com a Sony a6700 e a Tamron 17-70mm. Nada de filme, nada de
+      filtro: as fotos vão cruas, do jeito que saíram da câmera. Nada de ensaio — é o que eu vi andando por aí.
+    </p>
+    <FilterChips group="fotos" label="Filtrar fotografias por série" options={series} />
+  </PageHeader>
+
+  <section aria-label="Galeria de fotografias">
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      {
+        fotos.map((foto) => {
+          const meta = `${foto.data.camera}, ${foto.data.film}`;
+          return (
+            <li data-filter-group="fotos" data-filter-value={foto.data.series}>
+              <button
+                type="button"
+                data-photo
+                data-src={publicFileExists(foto.data.src) ? foto.data.src : undefined}
+                data-alt={foto.data.alt}
+                data-title={foto.data.title}
+                data-meta={meta}
+                class="group size-full text-left rounded-md border border-outline-variant/60 bg-surface-container-lowest dark:bg-surface-container-low overflow-hidden flex flex-col cursor-zoom-in hover:bg-surface-container-low dark:hover:bg-surface-container focus-ring transition-colors duration-state-change ease-state-change"
+              >
+                <span class="block overflow-hidden bg-surface-container">
+                  <Photo
+                    src={foto.data.src}
+                    alt={foto.data.alt}
+                    class="w-full h-56 object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
+                  />
+                </span>
+                <span class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+                  <span class="flex items-baseline justify-between gap-gutter-sm">
+                    <span class="font-title text-title-md text-primary">{foto.data.title}</span>
+                    <time
+                      datetime={foto.data.date.toISOString().slice(0, 7)}
+                      class="font-label text-label-md text-on-surface-variant tabular-nums shrink-0"
+                    >
+                      {formatMonth(foto.data.date)}
+                    </time>
+                  </span>
+                  <span class="font-label text-label-md text-on-surface-variant">{meta}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <dialog
+    slot="after"
+    id="photo-dialog"
+    aria-labelledby="photo-dialog-title"
+    class="m-auto w-[calc(100%-2*var(--spacing-gutter-lg))] max-w-2xl max-h-[calc(100dvh-2*var(--spacing-gutter-lg))] p-0 rounded-lg overflow-hidden border border-outline-variant/40 bg-surface dark:bg-surface-container-low text-on-surface shadow-xl backdrop:bg-scrim/80"
+  >
+    <img id="photo-dialog-img" src="" alt="" class="w-full h-80 md:h-96 object-cover bg-surface-container" />
+    <div
+      id="photo-dialog-placeholder"
+      class="h-80 md:h-96 bg-linear-to-br from-secondary-container via-surface-container-high to-tertiary-container/40"
+      aria-hidden="true"
+    ></div>
+    <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="photo-dialog-title" class="font-headline text-headline-md text-on-surface"></h2>
+        <p id="photo-dialog-meta" class="font-label text-label-md text-on-surface-variant"></p>
+      </div>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="inline-flex items-center h-10 px-gutter-md rounded-full bg-surface-container font-label text-label-md uppercase text-on-surface hover:bg-secondary-container focus-ring transition-colors duration-state-change"
+        >
+          Fechar
+        </button>
+      </form>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.getElementById('photo-dialog') as HTMLDialogElement;
+  const img = document.getElementById('photo-dialog-img') as HTMLImageElement;
+  const placeholder = document.getElementById('photo-dialog-placeholder')!;
+  const title = document.getElementById('photo-dialog-title')!;
+  const meta = document.getElementById('photo-dialog-meta')!;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((card) => {
+    card.addEventListener('click', () => {
+      img.hidden = !card.dataset.src;
+      placeholder.hidden = !img.hidden;
+      img.src = card.dataset.src ?? '';
+      img.alt = card.dataset.alt ?? '';
+      title.textContent = card.dataset.title ?? '';
+      meta.textContent = card.dataset.meta ?? '';
+      // showModal() prende o foco no diálogo, fecha com Esc e devolve o foco ao card.
+      dialog.showModal();
+    });
+  });
+
+  // Clique fora do conteúdo (no backdrop) fecha.
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>

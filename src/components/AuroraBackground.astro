@@ -1,0 +1,27 @@
+---
+/**
+ * Faixa atmosférica lateral: azul-lavanda no topo, azul-celeste no meio e lilás
+ * rosado embaixo, desfocada e dissolvendo para a surface à direita.
+ * Feita em CSS (sem imagem) — para usar a textura do Stitch, troque o fundo de
+ * .aurora-wash por url('/images/sidebar_aurora_wash.jpg').
+ */
+---
+
+<div
+  class="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[760px] overflow-hidden select-none"
+  aria-hidden="true"
+>
+  <div class="aurora-wash absolute -inset-16 blur-xl animate-atmospheric-drift will-change-transform"></div>
+  <div class="absolute inset-0 bg-linear-to-r from-transparent via-surface/30 to-surface to-95%"></div>
+</div>
+
+<style>
+  .aurora-wash {
+    opacity: var(--aurora-opacity);
+    background:
+      radial-gradient(55% 30% at 15% 8%, #b8c0ec 0%, transparent 70%),
+      radial-gradient(50% 30% at 8% 45%, #9fd8e4 0%, transparent 70%),
+      radial-gradient(60% 35% at 20% 88%, #dcc2ef 0%, transparent 70%),
+      linear-gradient(180deg, #cdd0f0 0%, #c3e4ec 45%, #e9d7f3 100%);
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ContactLinks from '@/components/ContactLinks.astro';
+import Photo from '@/components/Photo.astro';
+
+// TODO: colocar o retrato em public/images/retrato.jpg
+const PORTRAIT = '/images/retrato.jpg';
+
+const likes = [
+  {
+    title: 'Hardware & Redes',
+    text: 'Montar computadores, escolher peça por peça e configurar a rede de casa — é onde eu me divirto fora do código.',
+  },
+  {
+    title: 'Softwares',
+    text: 'Fullstack hoje em dia, mas meu coração é front-end. Já tive a oportunidade de trabalhar com as principais tecnologias empregadas no mercado atual.',
+  },
+  {
+    title: 'Fotografia',
+    text: 'Fotografo com a Sony a6700 e a Tamron 17-70mm e exponho as fotos cruas, sem filtro — o que a câmera viu é o que fica.',
+  },
+  {
+    title: 'Guitarra',
+    text: 'Toco e gravo covers em casa, com backtracks e paciência. Paramore, Linkin Park, Rage Against the Machine — e o que mais der na telha.',
+  },
+  {
+    title: 'Música',
+    text: 'Ouço de tudo, mas rock é a base. Também curto ir a shows — Rock in Rio e shows no Rio estão entre os meus registros.',
+  },
+  { title: 'Jogos', text: 'GTA VI, Arc Raiders, Fortnite e Destiny 2.' },
+  { title: 'Carros', text: 'Vou falar sobre isso em breve, fique ligado nos artigos.' },
+];
+const link = 'text-tertiary hover:underline focus-ring rounded-sm';
+---
+
+<BaseLayout title="Sobre mim">
+  <PageHeader title="Sobre mim" />
+
+  <figure class="flex flex-col gap-gutter-xs">
+    <div class="overflow-hidden rounded-md bg-surface-container">
+      <Photo
+        src={PORTRAIT}
+        loading="eager"
+        alt="Retrato de Ronan Viana"
+        class="w-full h-72 md:h-80 object-cover"
+      />
+    </div>
+    <figcaption class="font-body text-body-md italic text-on-surface-variant">
+      Café da tarde entre uma revisão de código e outra — com a Sony a6700 e a Tamron 17-70mm por perto.
+    </figcaption>
+  </figure>
+
+  <section aria-label="Biografia" class="flex flex-col gap-gutter-md max-w-prose font-body text-body-md text-on-surface">
+    <p class="text-pretty">
+      Oi! Eu sou o Ronan. Curto hardware, montar computadores e redes, e adoro criar software também. Sou
+      um curioso com quase 9 anos de experiência. Este site reúne meu trabalho,
+      meus experimentos e as coisas que eu gosto — navegue pelo <a href="/diario" class={link}>Diário</a>, pelas
+      <a href="/fotos" class={link}>Fotos</a> e pelos <a href="/projetos" class={link}>Projetos</a> e você vai me
+      conhecer melhor que qualquer currículo.
+    </p>
+    <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-sm text-pretty">
+      <li>
+        Fora da tela, sou <strong>fotógrafo hobbista</strong> e <strong>guitarrista</strong>. Fotografo com a Sony
+        a6700 e a Tamron 17-70mm e exponho as fotos cruas, sem filtro, e gravo covers de guitarra em casa — é o meu
+        jeito de desligar do código sem sair do lugar.
+      </li>
+      <li>
+        Mantenho esta página como um espaço próprio na web — sem algoritmos, sem anúncios e sem pressa — onde eu
+        escrevo e publico no meu ritmo.
+      </li>
+    </ul>
+  </section>
+
+  <section
+    aria-labelledby="por-ai"
+    class="rounded-md bg-surface-container-low/90 border border-outline-variant/50 p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center"
+  >
+    <div class="md:col-span-7 flex flex-col gap-gutter-xs">
+      <h2 id="por-ai" class="font-headline text-headline-md text-on-surface">Por aí &amp; Contato</h2>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty">
+        Reduzi bastante minha presença em redes sociais nos últimos anos. Se quiser conversar sobre engenharia,
+        fotografia, guitarra ou algum projeto, estes são os canais onde ainda apareço:
+      </p>
+    </div>
+    <div class="md:col-span-5">
+      <ContactLinks />
+    </div>
+  </section>
+
+  <section aria-labelledby="gosto" class="flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs">
+      <h2 id="gosto" class="font-headline text-headline-md text-on-surface">Coisas que eu gosto</h2>
+      <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+        Ferramentas, equipamentos e pequenos rituais que fazem meu dia a dia funcionar melhor.
+      </p>
+    </div>
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-gutter-lg">
+      {
+        likes.map((item) => (
+          <li class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-tertiary">{item.title}</span>
+            <p class="font-body text-body-md text-on-surface text-pretty">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+/** Seção curta da Home: título, conteúdo e um link "ver mais" para a página completa. */
+interface Props {
+  id: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+const { id, title, href, linkLabel = 'Ver mais' } = Astro.props;
+const external = href?.startsWith('http');
+---
+
+<section aria-labelledby={id} class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-outline-variant/40">
+  <div class="flex items-baseline justify-between gap-gutter-md">
+    <h2 id={id} class="font-headline text-headline-md text-on-surface">{title}</h2>
+    {
+      href && (
+        <a
+          href={href}
+          rel={external ? 'noopener' : undefined}
+          class="shrink-0 font-label text-label-md uppercase text-on-surface-variant hover:text-primary focus-ring rounded-sm transition-colors duration-state-change"
+        >
+          {linkLabel}
+        </a>
+      )
+    }
+  </div>
+  <slot />
+</section>

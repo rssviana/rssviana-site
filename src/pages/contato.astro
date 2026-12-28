@@ -1,0 +1,92 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ContactLinks from '@/components/ContactLinks.astro';
+import { CONTACT_FORM_ENDPOINT, SOCIAL } from '@/config';
+
+const linkedin = SOCIAL.find((s) => s.label === 'LinkedIn')?.href ?? '';
+
+const fields = [
+  { id: 'nome', label: 'Nome', type: 'text', autocomplete: 'name' },
+  { id: 'email', label: 'Seu e-mail', type: 'email', autocomplete: 'email' },
+  { id: 'assunto', label: 'Assunto', type: 'text', autocomplete: 'off' },
+] as const;
+
+// M3 Outlined Text Field: borda outline, foco com borda primary de 2px e label flutuante.
+const inputClass =
+  'peer block w-full rounded-sm border border-outline bg-transparent px-gutter-md font-body text-body-lg text-on-surface outline-none transition-colors duration-state-change hover:border-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:ring-inset';
+const labelClass =
+  'pointer-events-none absolute left-3 top-4 px-1 bg-surface-container-low font-body text-body-lg text-on-surface-variant transition-all duration-state-change ease-state-change peer-focus:-top-2 peer-focus:text-label-md peer-focus:text-primary peer-[:not(:placeholder-shown)]:-top-2 peer-[:not(:placeholder-shown)]:text-label-md';
+---
+
+<BaseLayout title="Contato" description="Fale comigo sobre engenharia, fotografia, guitarra ou algum projeto.">
+  <PageHeader title="Contato">
+    <p class="-mt-gutter-sm font-body text-body-md text-on-surface max-w-prose text-pretty">
+      Quer conversar sobre engenharia, fotografia, guitarra ou algum projeto? Escreva por aqui ou use um dos canais diretos.
+    </p>
+  </PageHeader>
+
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+    <form
+      id="contact-form"
+      method="post"
+      action={CONTACT_FORM_ENDPOINT || undefined}
+      data-endpoint={CONTACT_FORM_ENDPOINT ? 'on' : undefined}
+      class="md:col-span-8 rounded-md bg-surface-container-low border border-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-lg"
+    >
+      {
+        fields.map((f) => (
+          <div class="relative">
+            <input
+              id={f.id}
+              name={f.id}
+              type={f.type}
+              autocomplete={f.autocomplete}
+              placeholder=" "
+              required
+              class:list={[inputClass, 'h-14']}
+            />
+            <label for={f.id} class={labelClass}>
+              {f.label}
+            </label>
+          </div>
+        ))
+      }
+      <div class="relative">
+        <textarea id="mensagem" name="mensagem" rows="6" placeholder=" " required class:list={[inputClass, 'py-gutter-md resize-y']}></textarea>
+        <label for="mensagem" class={labelClass}>Mensagem</label>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <p id="contact-status" role="status" class="font-label text-label-md text-on-surface-variant"></p>
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center h-10 px-gutter-lg rounded-full bg-primary text-on-primary font-body text-label-lg shadow-sm hover:bg-primary/90 hover:shadow-md focus-ring transition-[background-color,box-shadow] duration-state-change ease-state-change"
+        >
+          Enviar
+        </button>
+      </div>
+    </form>
+
+    <aside aria-labelledby="canais" class="md:col-span-4 flex flex-col gap-gutter-sm">
+      <h2 id="canais" class="font-headline text-headline-md text-on-surface">Links diretos</h2>
+      <ContactLinks />
+    </aside>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ linkedin }}>
+  // Sem endpoint configurado não há para onde enviar (o site não expõe e-mail): avisa e aponta para o LinkedIn.
+  const form = document.getElementById('contact-form');
+  form?.addEventListener('submit', (e) => {
+    if (form.dataset.endpoint) return;
+    e.preventDefault();
+    const status = document.getElementById('contact-status');
+    status.textContent = 'O envio por aqui ainda não está ativo. Por enquanto, fale comigo pelo ';
+    const a = document.createElement('a');
+    a.href = linkedin;
+    a.textContent = 'LinkedIn';
+    a.className = 'text-tertiary hover:underline';
+    status.append(a, '.');
+  });
+</script>

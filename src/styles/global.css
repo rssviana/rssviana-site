@@ -1,0 +1,580 @@
+@import 'tailwindcss';
+
+/* Dark mode controlado pela classe .dark no <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Material 3 — papéis de cor.
+ * Os valores vêm do tailwind.config do Stitch (light-* / dark-*).
+ * Em vez de duplicar classes (bg-light-x dark:bg-dark-x), cada papel é uma
+ * variável CSS que troca de valor sob .dark — as classes ficam semânticas:
+ * bg-surface, text-on-surface, bg-secondary-container...
+ */
+:root {
+  --md-primary: #2e5150;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #466968;
+  --md-on-primary-container: #c1e7e5;
+  --md-secondary: #536160;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #d4e3e1;
+  --md-on-secondary-container: #586564;
+  --md-tertiary: #664334;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #815a4a;
+  --md-on-tertiary-container: #ffd8c9;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #93000a;
+  --md-surface: #faf9f8;
+  --md-surface-dim: #dadad9;
+  --md-surface-bright: #faf9f8;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f4f3f3;
+  --md-surface-container: #eeeeed;
+  --md-surface-container-high: #e8e8e7;
+  --md-surface-container-highest: #e2e2e2;
+  --md-on-surface: #1a1c1c;
+  --md-surface-variant: #dde4e3;
+  --md-on-surface-variant: #414848;
+  --md-outline: #717978;
+  --md-outline-variant: #c1c8c7;
+  --md-inverse-surface: #2f3130;
+  --md-inverse-on-surface: #f1f1f0;
+  --md-inverse-primary: #a8cecc;
+
+  /* Faixa atmosférica lateral */
+  --aurora-opacity: 0.85;
+
+  color-scheme: light;
+}
+
+.dark {
+  --md-primary: #a8cecc;
+  --md-on-primary: #113635;
+  --md-primary-container: #466968;
+  --md-on-primary-container: #c1e7e5;
+  --md-secondary: #bbc9c8;
+  --md-on-secondary: #263332;
+  --md-secondary-container: #3e4c4b;
+  --md-on-secondary-container: #adbbba;
+  --md-tertiary: #edbca8;
+  --md-on-tertiary: #48281b;
+  --md-tertiary-container: #815a4a;
+  --md-on-tertiary-container: #ffd8c9;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+  --md-surface: #121414;
+  --md-surface-dim: #121414;
+  --md-surface-bright: #383939;
+  --md-surface-container-lowest: #0d0f0e;
+  --md-surface-container-low: #1a1c1c;
+  --md-surface-container: #1e2020;
+  --md-surface-container-high: #282a2a;
+  --md-surface-container-highest: #333535;
+  --md-on-surface: #e2e2e2;
+  --md-surface-variant: #414848;
+  --md-on-surface-variant: #c1c8c7;
+  --md-outline: #8b9291;
+  --md-outline-variant: #414848;
+  --md-inverse-surface: #e2e2e2;
+  --md-inverse-on-surface: #2f3130;
+  --md-inverse-primary: #426463;
+
+  --aurora-opacity: 0.45;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-tertiary: var(--md-tertiary);
+  --color-on-tertiary: var(--md-on-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-error: var(--md-error);
+  --color-on-error: var(--md-on-error);
+  --color-error-container: var(--md-error-container);
+  --color-on-error-container: var(--md-on-error-container);
+  --color-surface: var(--md-surface);
+  --color-surface-dim: var(--md-surface-dim);
+  --color-surface-bright: var(--md-surface-bright);
+  --color-surface-container-lowest: var(--md-surface-container-lowest);
+  --color-surface-container-low: var(--md-surface-container-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-container-high: var(--md-surface-container-high);
+  --color-surface-container-highest: var(--md-surface-container-highest);
+  --color-on-surface: var(--md-on-surface);
+  --color-surface-variant: var(--md-surface-variant);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-inverse-surface: var(--md-inverse-surface);
+  --color-inverse-on-surface: var(--md-inverse-on-surface);
+  --color-inverse-primary: var(--md-inverse-primary);
+}
+
+@theme {
+  /* Scrim fixo (overlay de fotos e lightbox), igual nos dois temas */
+  --color-scrim: #2f3130;
+
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-headline: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-title: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-label: 'Red Hat Mono', ui-monospace, monospace;
+  --font-manuscript: 'EB Garamond', ui-serif, Georgia, serif;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 600;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 600;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.2px;
+  --text-headline-lg-mobile--font-weight: 600;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--font-weight: 700;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-title-md--font-weight: 700;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 27px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 700;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.5px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.5px;
+  --text-label-sm--font-weight: 500;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  --animate-atmospheric-drift: atmospheric-drift 22s ease-in-out infinite alternate;
+
+  @keyframes atmospheric-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1.06); }
+    50% { transform: translate3d(-1.5%, 1%, 0) scale(1.1); }
+    100% { transform: translate3d(1%, -1%, 0) scale(1.07); }
+  }
+}
+
+/* Durações de movimento M3 */
+@utility duration-state-change {
+  transition-duration: 150ms;
+}
+@utility duration-surface-enter {
+  transition-duration: 250ms;
+}
+@utility duration-surface-exit {
+  transition-duration: 150ms;
+}
+
+/* Foco visível padrão (M3 focus ring) */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Reserva o espaço da barra de rolagem em todas as páginas: sem isso o
+       layout centralizado “pula” entre páginas curtas e longas. */
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+  }
+  ::selection {
+    @apply bg-secondary-container text-on-surface;
+  }
+}
+
+/*
+ * Ícones Material Symbols com classe própria (.icon): do Google usamos só o
+ * @font-face. A classe .material-symbols-outlined do Google é CSS sem layer e
+ * fixaria font-size/display por cima dos utilitários do Tailwind.
+ */
+@layer components {
+  .icon {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: inherit;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    vertical-align: middle;
+    user-select: none;
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-atmospheric-drift {
+    animation: none;
+  }
+}
+
+/* Corpo de artigo renderizado do Markdown */
+.prose-diario {
+  @apply font-body text-body-lg text-on-surface;
+}
+.prose-diario > * + * {
+  margin-top: 1.25em;
+}
+.prose-diario h2 {
+  @apply font-headline text-headline-md pt-gutter-md;
+}
+.prose-diario h3 {
+  @apply font-title text-title-lg pt-gutter-sm;
+}
+.prose-diario a {
+  @apply text-tertiary underline underline-offset-2 hover:no-underline;
+}
+.prose-diario ul {
+  @apply list-disc pl-gutter-lg;
+}
+.prose-diario ol {
+  @apply list-decimal pl-gutter-lg;
+}
+.prose-diario li + li {
+  margin-top: 0.4em;
+}
+.prose-diario blockquote {
+  @apply border-l-2 border-outline-variant pl-gutter-md italic text-on-surface-variant;
+}
+.prose-diario code {
+  @apply font-label text-[0.9em] bg-surface-container rounded-sm px-1 py-0.5;
+}
+.prose-diario pre {
+  @apply bg-surface-container-low border border-outline-variant/50 rounded-md p-gutter-md overflow-x-auto text-body-md;
+}
+.prose-diario pre code {
+  @apply bg-transparent p-0;
+}
+.prose-diario img {
+  @apply rounded-md;
+}
+.prose-diario hr {
+  @apply border-outline-variant/60;
+}
+
+/* ─── Manuscrito: página de artigo inspirada em livros iluminados ─── */
+.manuscript {
+  --ink: var(--md-on-surface);
+  --ink-soft: var(--md-on-surface-variant);
+  --rubric: #9b2c1f;
+  --lapis: #1f3a8a;
+  --gold: #b8902a;
+  position: relative;
+  color: var(--ink);
+  font-family: var(--font-manuscript);
+}
+.dark .manuscript {
+  --rubric: #e58b7a;
+  --lapis: #9fb4f0;
+  --gold: #d9b65a;
+}
+@media (min-width: 768px) {
+  .manuscript-prose {
+    font-size: 1.0625rem;
+  }
+}
+
+.manuscript-meta {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--rubric);
+}
+.manuscript-title {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.manuscript-fleuron {
+  color: var(--gold);
+}
+
+/* Texto */
+.manuscript-prose {
+  font-family: var(--font-body);
+  text-align: justify;
+  hyphens: auto;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.manuscript-prose > * + * {
+  margin-top: 1em;
+}
+/* Capitular de xilogravura: letra romana clara sobre bloco com folhagem.
+   O <span class="initial"> vem do plugin rehype-initial. O bloco tem tamanho fixo
+   (mais alto que largo) para todas as letras. overflow: hidden faz a base do bloco
+   virar a linha de base: a primeira linha do texto alinha com o fim do quadrado. */
+.manuscript-prose .initial {
+  display: inline-block;
+  overflow: hidden;
+  width: 1.05em;
+  height: 1.25em;
+  margin-right: 0.12em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.6em;
+  line-height: 1.3em;
+  text-align: center;
+  border-radius: 3px;
+  color: var(--md-surface);
+  background: url('/ornaments/inicial-claro.svg') center / 100% 100% no-repeat, var(--color-tertiary);
+}
+.dark .manuscript-prose .initial {
+  background-image: url('/ornaments/inicial-escuro.svg');
+}
+.manuscript-prose h2,
+.manuscript-prose h3 {
+  font-family: var(--font-manuscript);
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--rubric);
+  font-weight: 600;
+  padding-top: 0.75em;
+}
+.manuscript-prose h2 {
+  font-size: 1.45em;
+}
+.manuscript-prose h2::before,
+.manuscript-prose h2::after {
+  content: '❦';
+  color: var(--gold);
+  font-size: 0.8em;
+  margin: 0 0.5em;
+}
+.manuscript-prose h2::before {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+.manuscript-prose h3 {
+  font-size: 1.2em;
+}
+.manuscript-prose a {
+  color: var(--lapis);
+  text-decoration: underline;
+  text-decoration-color: #b8902a;
+  text-underline-offset: 3px;
+}
+.manuscript-prose a:hover {
+  color: var(--rubric);
+}
+.manuscript-prose strong {
+  color: var(--rubric);
+  font-weight: 600;
+}
+.manuscript-prose ul,
+.manuscript-prose ol {
+  padding-left: 1.75em;
+}
+.manuscript-prose ul {
+  list-style: none;
+}
+.manuscript-prose ul > li {
+  position: relative;
+}
+.manuscript-prose ul > li::before {
+  content: '❧';
+  position: absolute;
+  left: -1.4em;
+  color: var(--rubric);
+}
+.manuscript-prose ol {
+  list-style: upper-roman;
+}
+.manuscript-prose ol > li::marker {
+  color: var(--rubric);
+}
+.manuscript-prose li + li {
+  margin-top: 0.5em;
+}
+.manuscript-prose blockquote {
+  font-style: italic;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--gold);
+  padding-left: 1em;
+}
+.manuscript-prose code {
+  font-family: var(--font-label);
+  font-size: 0.8em;
+  background: var(--md-surface-container);
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+.manuscript-prose pre {
+  text-align: left;
+  font-size: 0.85rem;
+  background: #2b2016;
+  color: #f1e4c6;
+  border-radius: 4px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.manuscript-prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+.manuscript-prose hr {
+  border: 0;
+  text-align: center;
+  margin: 2em 0;
+}
+.manuscript-prose hr::after {
+  content: '⁂';
+  color: var(--gold);
+  font-size: 1.4em;
+}
+/* Assinatura: último parágrafo começando com travessão */
+.manuscript-prose > p:last-child {
+  font-family: var(--font-manuscript);
+  text-align: right;
+  font-style: italic;
+  font-size: 1.15em;
+}
+
+/* ─── Menu lateral: expandido / colapsado (só logo e ícones) ───
+   O ícone nunca muda de lugar: o padding dos itens é o mesmo nos dois estados.
+   O que anima é a largura do menu/itens e o texto, que encolhe e esmaece. */
+[data-sidebar] {
+  --sidebar-ease: cubic-bezier(0.2, 0, 0, 1);
+  width: 14rem;
+  transition: width 250ms var(--sidebar-ease);
+}
+[data-sidebar] nav a,
+[data-sidebar] [data-sidebar-toggle] {
+  position: relative;
+  width: 100%;
+  gap: 0;
+  transition:
+    width 250ms var(--sidebar-ease),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+[data-sidebar] > div > a {
+  gap: 0;
+}
+[data-sidebar] [data-label] {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 12rem;
+  margin-left: 0.625rem;
+  opacity: 1;
+  transition:
+    max-width 250ms var(--sidebar-ease),
+    margin-left 250ms var(--sidebar-ease),
+    opacity 200ms ease 50ms;
+}
+[data-sidebar] .sidebar-toggle-icon {
+  transition: transform 250ms var(--sidebar-ease);
+}
+.sidebar-collapsed [data-sidebar] {
+  width: 3.5rem;
+}
+.sidebar-collapsed [data-sidebar] [data-label] {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  transition:
+    max-width 250ms var(--sidebar-ease),
+    margin-left 250ms var(--sidebar-ease),
+    opacity 120ms ease;
+}
+/* Item = padding (igual ao expandido) + ícone de 20px */
+.sidebar-collapsed [data-sidebar] nav a,
+.sidebar-collapsed [data-sidebar] [data-sidebar-toggle] {
+  width: calc(2 * var(--spacing-gutter-md) + 1.25rem);
+}
+.sidebar-collapsed [data-sidebar] .sidebar-toggle-icon {
+  transform: scaleX(-1);
+}
+/* Dica com o nome do item ao passar o mouse / focar, quando colapsado */
+.sidebar-collapsed [data-sidebar] [data-tip]:is(:hover, :focus-visible)::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 0.5rem);
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 50;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  background: var(--md-inverse-surface, #2f3130);
+  color: var(--md-inverse-on-surface, #f1f0ef);
+  pointer-events: none;
+}
+/* Conteúdo ganha a largura que o menu libera ao colapsar (14rem → 3.5rem = +10.5rem) */
+@media (min-width: 768px) {
+  [data-main] {
+    transition: max-width 250ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .sidebar-collapsed [data-main] {
+    max-width: calc(48rem + 10.5rem);
+  }
+}

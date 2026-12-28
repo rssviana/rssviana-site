@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+---
+
+<BaseLayout title="Colofão">
+  <PageHeader title="Colofão" />
+  <div class="prose-diario max-w-prose">
+    <p>Como este site é feito:</p>
+    <ul>
+      <li>Gerado estaticamente com <a href="https://astro.build">Astro</a> e TypeScript.</li>
+      <li>Estilos com <a href="https://tailwindcss.com">Tailwind CSS</a> sobre tokens do Material Design 3.</li>
+      <li>Tipografia: Playfair Display nos títulos, Lato no texto e Red Hat Mono nos metadados.</li>
+      <li>Ícone do tema: Material Symbols.</li>
+      <li>Artigos escritos em Markdown e distribuídos também por <a href="/rss.xml">RSS</a>.</li>
+    </ul>
+  </div>
+</BaseLayout>

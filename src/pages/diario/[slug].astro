@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Photo from '@/components/Photo.astro';
+import { getPosts, TOPIC_LABEL } from '@/lib/content';
+import { formatDay } from '@/lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.excerpt}>
+  <div>
+    <a
+      href="/diario"
+      class="inline-flex items-center h-9 px-gutter-md -ml-gutter-md rounded-full text-on-surface-variant font-label text-label-md hover:bg-surface-container hover:text-on-surface focus-ring transition-colors duration-state-change"
+    >
+      Voltar ao Diário
+    </a>
+  </div>
+
+  <article class="manuscript flex flex-col gap-gutter-xl">
+    <header class="flex flex-col items-center gap-gutter-sm text-center">
+      <p class="manuscript-meta flex items-center gap-gutter-sm text-lg tabular-nums">
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDay(post.data.date).toLowerCase()}</time>
+        <span aria-hidden="true" class="manuscript-fleuron">✦</span>
+        <span>{TOPIC_LABEL[post.data.topic]?.toLowerCase()}</span>
+      </p>
+      <h1 class="manuscript-title text-3xl md:text-5xl text-balance">{post.data.title}</h1>
+      <p class="manuscript-fleuron text-2xl leading-none" aria-hidden="true">❦</p>
+    </header>
+
+    <figure class="overflow-hidden rounded-lg">
+      <Photo src={post.data.cover} alt={post.data.coverAlt} loading="eager" class="block w-full aspect-video object-cover" />
+    </figure>
+
+    <div class="manuscript-prose">
+      <Content />
+    </div>
+
+    <p class="manuscript-fleuron text-center text-2xl" aria-hidden="true">⁂</p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Photo from '@/components/Photo.astro';
+import HomeSection from '@/components/HomeSection.astro';
+import ArticleTicker from '@/components/ArticleTicker.astro';
+import { getCollection } from 'astro:content';
+import { getPosts, TOPIC_LABEL } from '@/lib/content';
+import { formatDay, formatYears } from '@/lib/format';
+
+const posts = await getPosts();
+const [latest, ...rest] = posts;
+
+const fotos = (await getCollection('fotos')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+const projetos = (await getCollection('projetos'))
+  .filter((p) => !p.data.experiment)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+const bandas = ['Paramore', 'Linkin Park', 'Rage Against the Machine'];
+const link = 'text-tertiary hover:underline focus-ring rounded-sm';
+---
+
+<BaseLayout title="Início">
+  <h1 class="sr-only">Ronan Viana</h1>
+
+  {
+    latest && (
+      <section aria-labelledby="destaque">
+        <a
+          href={`/diario/${latest.id}`}
+          class="group relative isolate flex flex-col justify-end min-h-[28rem] md:min-h-[34rem] overflow-hidden rounded-xl bg-scrim p-gutter-lg md:p-gutter-xl focus-ring"
+        >
+          <Photo
+            src={latest.data.cover}
+            alt={latest.data.coverAlt}
+            loading="eager"
+            class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0 -z-10 bg-linear-to-t from-scrim/95 via-scrim/55 to-scrim/10"
+            aria-hidden="true"
+          />
+
+          <div class="flex flex-col gap-gutter-md max-w-xl text-white">
+            <p class="flex flex-wrap items-center gap-gutter-sm font-label text-label-md uppercase tabular-nums text-white/80">
+              <span>Artigo mais recente</span>
+              <span aria-hidden="true">·</span>
+              <time datetime={latest.data.date.toISOString().slice(0, 10)}>{formatDay(latest.data.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{TOPIC_LABEL[latest.data.topic]}</span>
+            </p>
+            <h2
+              id="destaque"
+              class="font-display text-display-lg-mobile md:text-display-lg text-balance"
+            >
+              {latest.data.title}
+            </h2>
+            <p class="font-body text-body-lg text-white/85 text-pretty">{latest.data.excerpt}</p>
+            <span class="self-start inline-flex items-center gap-gutter-xs h-10 px-gutter-lg rounded-full bg-white text-scrim font-body text-label-lg shadow-sm transition-[gap] duration-state-change ease-state-change group-hover:gap-gutter-sm">
+              Ler artigo <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+      </section>
+    )
+  }
+
+
+  <ArticleTicker posts={rest.length ? rest : posts} />
+
+  <HomeSection id="home-sobre" title="Sobre" href="/sobre" linkLabel="Mais sobre mim">
+    <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty">
+      Oi! Eu sou o Ronan. Curto hardware, montar computadores e redes, e adoro criar software também. Sou um curioso
+      com quase 9 anos de experiência — fullstack hoje em dia, mas meu coração é front-end.
+    </p>
+  </HomeSection>
+
+  <HomeSection id="home-fotos" title="Fotos" href="/fotos" linkLabel="Ver galeria">
+    <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+      O que eu vejo andando por aí, com a Sony a6700 e a Tamron 17-70mm. Fotos cruas, sem filtro.
+    </p>
+    <ul class="grid grid-cols-3 gap-gutter-sm">
+      {
+        fotos.map((foto) => (
+          <li>
+            <a href="/fotos" class="group block overflow-hidden rounded-md bg-surface-container focus-ring">
+              <Photo
+                src={foto.data.src}
+                alt={foto.data.alt}
+                class="w-full aspect-4/3 object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
+              />
+            </a>
+            <p class="mt-gutter-xs font-title text-label-lg text-on-surface-variant truncate">{foto.data.title}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </HomeSection>
+
+  <HomeSection id="home-guitarra" title="Guitarra">
+    <p class="font-body text-body-md text-on-surface max-w-prose text-pretty">
+      Toco e gravo covers em casa, com backtracks e paciência. O vídeo final esconde as dez tomadas que deram errado
+      antes dele — e eu vou contar essas histórias no <a href="/diario" class={link}>Diário</a>.
+    </p>
+    <ul class="flex flex-wrap gap-gutter-xs" aria-label="Bandas que eu gosto de tocar">
+      {
+        bandas.map((b) => (
+          <li class="inline-flex items-center h-8 px-gutter-sm rounded-sm border border-outline-variant font-label text-label-md text-on-surface-variant">
+            {b}
+          </li>
+        ))
+      }
+    </ul>
+  </HomeSection>
+
+  <HomeSection id="home-projetos" title="Projetos" href="/projetos" linkLabel="Ver projetos">
+    <ul class="divide-y divide-outline-variant/60">
+      {
+        projetos.map((p) => (
+          <li>
+            <a
+              href={p.data.url}
+              rel={p.data.url.startsWith('http') ? 'noopener' : undefined}
+              class="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-gutter-xs py-gutter-sm rounded-sm focus-ring"
+            >
+              <span class="flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-primary group-hover:text-tertiary transition-colors duration-state-change">
+                  {p.data.title}
+                </span>
+                {p.data.description && (
+                  <span class="font-body text-body-md text-on-surface-variant text-pretty">{p.data.description}</span>
+                )}
+              </span>
+              {p.data.startYear && (
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums shrink-0">
+                  {formatYears(p.data.startYear, p.data.endYear)}
+                </span>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </HomeSection>
+</BaseLayout>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pao-de-acucar-rio",
+    "title": "Pão de Açúcar, Rio",
+    "date": "2026-03-01",
+    "series": "urbano",
+    "camera": "Sony a6700 + Tamron 17-70mm",
+    "film": "sem filtro",
+    "src": "/images/foto_pao_de_acucar.jpg",
+    "alt": "Pão de Açúcar visto da cidade do Rio de Janeiro"
+  },
+  {
+    "id": "praia-de-itaipuacu",
+    "title": "Praia de Itaipuaçu",
+    "date": "2024-07-01",
+    "series": "cotidiano",
+    "camera": "Sony a6700 + Tamron 17-70mm",
+    "film": "sem filtro",
+    "src": "/images/foto_itaipuacu.jpg",
+    "alt": "Amigos na Praia de Itaipuaçu, em Maricá"
+  },
+  {
+    "id": "elevador-lacerda-salvador",
+    "title": "Elevador Lacerda, Salvador",
+    "date": "2024-03-01",
+    "series": "urbano",
+    "camera": "Sony a6700 + Tamron 17-70mm",
+    "film": "sem filtro",
+    "src": "/images/foto_elevador_lacerda.jpg",
+    "alt": "Elevador Lacerda, em Salvador"
+  },
+  {
+    "id": "cordeirinho-marica",
+    "title": "Cordeirinho, Maricá",
+    "date": "2023-12-01",
+    "series": "cotidiano",
+    "camera": "Sony a6700 + Tamron 17-70mm",
+    "film": "sem filtro",
+    "src": "/images/foto_cordeirinho.jpg",
+    "alt": "Praia de Cordeirinho, em Maricá"
+  }
+]

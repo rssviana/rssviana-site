@@ -1,0 +1,67 @@
+[
+  {
+    "id": "fala-que-eu-transcrevo",
+    "title": "Fala que eu transcrevo",
+    "description": "Aplicação para desktop que transcreve o áudio de uma música ou vídeo para vários formatos. Feita em Dart — meu projeto mais recente no GitHub.",
+    "url": "https://github.com/rssviana/fala-que-eu-transcrevo",
+    "featured": true,
+    "date": "2026-11-01",
+    "startYear": 2026,
+    "image": "/images/projeto_fala_que_eu_transcrevo.jpg",
+    "imageAlt": "Fala que eu transcrevo",
+    "order": 1
+  },
+  {
+    "id": "este-site",
+    "title": "Este site",
+    "description": "Meu portfólio, diário e galeria de fotos num só lugar, feito por mim.",
+    "url": "https://github.com/rssviana/rssviana-site",
+    "startYear": 2025,
+    "endYear": 2026,
+    "image": "/images/projeto_este_site.jpg",
+    "imageAlt": "Este site",
+    "order": 2
+  },
+  {
+    "id": "relax-farming",
+    "title": "Relax Farming",
+    "description": "",
+    "url": "https://relax-farming.web.app",
+    "image": "/images/projeto_relax_farming.jpg",
+    "imageAlt": "Relax Farming",
+    "order": 3
+  },
+  {
+    "id": "incursoes-dnd-5e",
+    "title": "Incursões · D&D 5e",
+    "description": "",
+    "url": "https://deenddecincun.web.app",
+    "image": "/images/projeto_incursoes.jpg",
+    "imageAlt": "Incursões · D&D 5e",
+    "order": 4
+  },
+  {
+    "id": "exp-relax-farming",
+    "title": "Relax Farming",
+    "description": "",
+    "url": "https://relax-farming.web.app",
+    "experiment": true,
+    "order": 1
+  },
+  {
+    "id": "penta-tricks",
+    "title": "Penta Tricks",
+    "description": "",
+    "url": "https://penta-tricks.web.app",
+    "experiment": true,
+    "order": 2
+  },
+  {
+    "id": "control-timer",
+    "title": "Control Timer",
+    "description": "",
+    "url": "https://control-timer.web.app",
+    "experiment": true,
+    "order": 3
+  }
+]

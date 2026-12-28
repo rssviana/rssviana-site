@@ -1,0 +1,43 @@
+---
+import { NAV, isActive } from '@/config';
+import NavIcon from './NavIcon.astro';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const { pathname } = Astro.url;
+---
+
+<nav aria-label={label}>
+  <ul class="flex flex-col gap-gutter-xs">
+    {
+      NAV.map((item) => {
+        const active = isActive(item.href, pathname);
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              data-tip={item.label}
+              aria-label={item.label}
+              class:list={[
+                'group flex items-center gap-gutter-sm h-11 px-gutter-md rounded-full focus-ring',
+                'transition-colors duration-state-change ease-state-change',
+                active
+                  ? 'bg-secondary-container text-on-surface font-body text-label-lg'
+                  : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md',
+              ]}
+            >
+              <NavIcon
+                name={item.icon}
+                class={active ? 'text-tertiary' : 'transition-transform duration-state-change ease-state-change group-hover:-translate-y-px'}
+              />
+              <span data-label class="whitespace-nowrap">{item.label}</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
